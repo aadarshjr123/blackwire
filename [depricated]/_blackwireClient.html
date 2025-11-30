@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Ubuntu Remote</title>
+  <!-- Prevent zoom on iPhone -->
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      touch-action: manipulation; /* hint: no double-tap zoom */
+    }
+    body { padding: 10px; }
+    button { padding: 10px; margin: 3px; font-size: 16px; }
+    #log { font-size: 0.8em; white-space: pre-wrap; margin-top: 10px; max-height: 150px; overflow-y: auto; }
+    .section { margin-top: 15px; padding-top: 10px; border-top: 1px solid #ccc; }
+
+    /* Touchpad area */
+    #touchpad {
+      margin-top: 10px;
+      width: 100%;
+      height: 250px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      touch-action: none;
+      background: #f7f7f7;
+    }
+    #touchpadText {
+      text-align: center;
+      margin-top: 5px;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    /* Keyboard layout */
+    .keyboard {
+      margin-top: 10px;
+      user-select: none;
+    }
+    .key-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+    .key {
+      padding: 10px 10px;
+      margin: 2px;
+      min-width: 34px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background: #f0f0f0;
+      font-size: 18px;
+    }
+    .key.wide {
+      min-width: 60px;
+    }
+    .key.space {
+      min-width: 160px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Black Wire</h2>
+
+  <div class="section">
+    <h3>Touchpad</h3>
+    <div id="touchpad"></div>
+    <div id="touchpadText">Swipe to move cursor • Tap to left click</div>
+
+    <div style="margin-top:10px; text-align:center;">
+      <button onclick="clickMouse('left')">🖱 Left click</button>
+      <button onclick="clickMouse('right')">🖱 Right click</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Keyboard</h3>
+    <div class="keyboard">
+      <div class="key-row">
+        <button class="key wide" data-key="ESC">Esc</button>
+        <button class="key" data-key="UP">↑</button>
+        <button class="key" data-key="DOWN">↓</button>
+        <button class="key" data-key="LEFT">←</button>
+        <button class="key" data-key="RIGHT">→</button>
+      </div>
+      <div class="key-row">
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key" data-key="0">0</button>
+      </div>
+      <div class="key-row">
+        <button class="key" data-key="q">Q</button>
+        <button class="key" data-key="w">W</button>
+        <button class="key" data-key="e">E</button>
+        <button class="key" data-key="r">R</button>
+        <button class="key" data-key="t">T</button>
+        <button class="key" data-key="y">Y</button>
+        <button class="key" data-key="u">U</button>
+        <button class="key" data-key="i">I</button>
+        <button class="key" data-key="o">O</button>
+        <button class="key" data-key="p">P</button>
+      </div>
+      <div class="key-row">
+        <button class="key wide" data-key="TAB">Tab</button>
+        <button class="key" data-key="a">A</button>
+        <button class="key" data-key="s">S</button>
+        <button class="key" data-key="d">D</button>
+        <button class="key" data-key="f">F</button>
+        <button class="key" data-key="g">G</button>
+        <button class="key" data-key="h">H</button>
+        <button class="key" data-key="j">J</button>
+        <button class="key" data-key="k">K</button>
+        <button class="key" data-key="l">L</button>
+      </div>
+      <div class="key-row">
+        <button class="key wide" data-key="BACKSPACE">⌫</button>
+        <button class="key" data-key="z">Z</button>
+        <button class="key" data-key="x">X</button>
+        <button class="key" data-key="c">C</button>
+        <button class="key" data-key="v">V</button>
+        <button class="key" data-key="b">B</button>
+        <button class="key" data-key="n">N</button>
+        <button class="key" data-key="m">M</button>
+        <button class="key wide" data-key="ENTER">⏎</button>
+      </div>
+      <div class="key-row">
+        <button class="key space" data-key="SPACE">Space</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const baseUrl = ""; // same origin
+
+function log(msg) {
+  const el = document.getElementById("log");
+  el.textContent = msg + "\n" + el.textContent;
+}
+
+async function api(path, options={}) {
+  options.headers = options.headers || {};
+  options.headers["Content-Type"] = "application/json";
+
+  const res = await fetch(baseUrl + path, options);
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+
+  if (!res.ok) {
+    log("Error: " + JSON.stringify(data));
+    throw new Error("API error");
+  }
+  log("OK: " + JSON.stringify(data));
+  return data;
+}
+
+// Mouse
+function move(dx, dy) {
+  api("/mouse/move", {
+    method: "POST",
+    body: JSON.stringify({dx, dy})
+  }).catch(console.error);
+}
+
+function clickMouse(button) {
+  api("/mouse/click", {
+    method: "POST",
+    body: JSON.stringify({button})
+  }).catch(console.error);
+}
+
+// Keyboard: per key
+function pressKey(key) {
+  api("/key/press", {
+    method: "POST",
+    body: JSON.stringify({key})
+  }).catch(console.error);
+}
+
+// Files
+async function listFiles() {
+  const path = encodeURIComponent(document.getElementById("path").value);
+  const data = await api("/files/list?path=" + path);
+  const filesEl = document.getElementById("files");
+  filesEl.textContent = data.path + "\n\n" +
+    data.items.map(i => (i.is_dir ? "[DIR] " : "      ") + i.name).join("\n");
+}
+
+function deleteFile() {
+  const path = document.getElementById("deletePath").value;
+  api("/files/delete", {
+    method: "POST",
+    body: JSON.stringify({path})
+  }).catch(console.error);
+}
+
+// Touchpad logic
+let lastX = null;
+let lastY = null;
+let startX = null;
+let startY = null;
+let startTime = null;
+
+const touchpad = document.getElementById("touchpad");
+const SPEED = 1.2;
+
+touchpad.addEventListener("touchstart", (e) => {
+  const t = e.touches[0];
+  lastX = t.clientX;
+  lastY = t.clientY;
+  startX = t.clientX;
+  startY = t.clientY;
+  startTime = Date.now();
+});
+
+touchpad.addEventListener("touchmove", (e) => {
+  e.preventDefault();
+  const t = e.touches[0];
+  const dx = (t.clientX - lastX) * SPEED;
+  const dy = (t.clientY - lastY) * SPEED;
+  lastX = t.clientX;
+  lastY = t.clientY;
+  move(dx, dy);
+});
+
+touchpad.addEventListener("touchend", (e) => {
+  const endTime = Date.now();
+  const duration = endTime - startTime;
+
+  const movedDistance = Math.hypot(
+    (lastX || startX) - startX,
+    (lastY || startY) - startY
+  );
+
+  if (duration < 200 && movedDistance < 10) {
+    clickMouse("left");
+  }
+
+  lastX = lastY = startX = startY = startTime = null;
+});
+
+// ---------- Bind keyboard buttons with touchstart to prevent zoom ----------
+
+window.addEventListener("load", () => {
+  const keys = document.querySelectorAll(".key");
+  keys.forEach(btn => {
+    const key = btn.getAttribute("data-key");
+
+    const handler = (e) => {
+      e.preventDefault(); // stops double-tap zoom
+      pressKey(key);
+    };
+
+    // touchstart for phones, click for fallback
+    btn.addEventListener("touchstart", handler);
+    btn.addEventListener("click", handler);
+  });
+});
+</script>
+</body>
+</html>

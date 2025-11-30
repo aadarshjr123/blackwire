@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Black Wire</title>
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body
+    data-touchpad-speed="{{ touchpad_speed | default(1.2) }}"
+    data-theme="dark"
+  >
+    <header class="bw-header">
+      <h1 class="logo">Black Wire</h1>
+      <button
+        id="themeToggle"
+        class="icon-btn"
+        aria-label="Toggle dark mode"
+        type="button"
+      >
+        🌙
+      </button>
+    </header>
+
+    <main>
+      <div class="section">
+        <h3>Touchpad</h3>
+        <div class="trackpad-wrapper">
+          <div id="touchpad" class="trackpad"></div>
+        </div>
+        <div id="touchpadText">Swipe to move cursor • Tap to left click</div>
+
+        <div class="click-row">
+          <button class="btn ripple" data-mouse="left" type="button">
+            🖱 Left click
+          </button>
+          <button class="btn ripple" data-mouse="right" type="button">
+            🖱 Right click
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Keyboard</h3>
+        <div class="keyboard">
+          <div class="key-row">
+            <button class="key wide ripple" data-key="ESC" type="button">
+              Esc
+            </button>
+            <button class="key ripple" data-key="UP" type="button">↑</button>
+            <button class="key ripple" data-key="DOWN" type="button">↓</button>
+            <button class="key ripple" data-key="LEFT" type="button">←</button>
+            <button class="key ripple" data-key="RIGHT" type="button">
+              →
+            </button>
+          </div>
+          <div class="key-row">
+            <button class="key ripple" data-key="1" type="button">1</button>
+            <button class="key ripple" data-key="2" type="button">2</button>
+            <button class="key ripple" data-key="3" type="button">3</button>
+            <button class="key ripple" data-key="4" type="button">4</button>
+            <button class="key ripple" data-key="5" type="button">5</button>
+            <button class="key ripple" data-key="6" type="button">6</button>
+            <button class="key ripple" data-key="7" type="button">7</button>
+            <button class="key ripple" data-key="8" type="button">8</button>
+            <button class="key ripple" data-key="9" type="button">9</button>
+            <button class="key ripple" data-key="0" type="button">0</button>
+          </div>
+          <div class="key-row">
+            <button class="key ripple" data-key="q" type="button">Q</button>
+            <button class="key ripple" data-key="w" type="button">W</button>
+            <button class="key ripple" data-key="e" type="button">E</button>
+            <button class="key ripple" data-key="r" type="button">R</button>
+            <button class="key ripple" data-key="t" type="button">T</button>
+            <button class="key ripple" data-key="y" type="button">Y</button>
+            <button class="key ripple" data-key="u" type="button">U</button>
+            <button class="key ripple" data-key="i" type="button">I</button>
+            <button class="key ripple" data-key="o" type="button">O</button>
+            <button class="key ripple" data-key="p" type="button">P</button>
+          </div>
+          <div class="key-row">
+            <button class="key wide ripple" data-key="TAB" type="button">
+              Tab
+            </button>
+            <button class="key ripple" data-key="a" type="button">A</button>
+            <button class="key ripple" data-key="s" type="button">S</button>
+            <button class="key ripple" data-key="d" type="button">D</button>
+            <button class="key ripple" data-key="f" type="button">F</button>
+            <button class="key ripple" data-key="g" type="button">G</button>
+            <button class="key ripple" data-key="h" type="button">H</button>
+            <button class="key ripple" data-key="j" type="button">J</button>
+            <button class="key ripple" data-key="k" type="button">K</button>
+            <button class="key ripple" data-key="l" type="button">L</button>
+          </div>
+          <div class="key-row">
+            <button
+              class="key wide ripple"
+              data-key="BACKSPACE"
+              type="button"
+            >
+              ⌫
+            </button>
+            <button class="key ripple" data-key="z" type="button">Z</button>
+            <button class="key ripple" data-key="x" type="button">X</button>
+            <button class="key ripple" data-key="c" type="button">C</button>
+            <button class="key ripple" data-key="v" type="button">V</button>
+            <button class="key ripple" data-key="b" type="button">B</button>
+            <button class="key ripple" data-key="n" type="button">N</button>
+            <button class="key ripple" data-key="m" type="button">M</button>
+            <button class="key wide ripple" data-key="ENTER" type="button">
+              ⏎
+            </button>
+          </div>
+          <div class="key-row">
+            <button class="key space ripple" data-key="SPACE" type="button">
+              Space
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Toast container -->
+    <div id="toast" class="toast-container"></div>
+
+    <script
+      src="{{ url_for('static', filename='js/blackwire.js') }}"
+      defer
+    ></script>
+  </body>
+</html>

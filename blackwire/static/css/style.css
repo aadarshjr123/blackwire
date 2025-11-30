@@ -1,0 +1,323 @@
+/* ----------------- THEME ----------------- */
+
+:root {
+  --bg: #05060a;
+  --bg-elevated: #111319;
+  --border-soft: #262938;
+  --accent: #4f8bff;
+  --accent-soft: rgba(79, 139, 255, 0.16);
+  --text-main: #f5f6fb;
+  --text-muted: #9da4c0;
+  --key-bg: #1a1c25;
+  --key-border: #343850;
+  --key-bg-active: #2a3147;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --trackpad-bg: #151923;
+  --trackpad-border: #3a3f58;
+  --toast-bg: rgba(20, 23, 35, 0.96);
+  --toast-border: #3f82ff;
+}
+
+body[data-theme="light"] {
+  --bg: #f5f5f8;
+  --bg-elevated: #ffffff;
+  --border-soft: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.06);
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --key-bg: #f9fafb;
+  --key-border: #e5e7eb;
+  --key-bg-active: #e5e7eb;
+  --shadow-soft: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --trackpad-bg: #f3f4f6;
+  --trackpad-border: #e5e7eb;
+  --toast-bg: rgba(17, 24, 39, 0.96);
+  --toast-border: #2563eb;
+}
+
+
+/* ----------------- GLOBAL ----------------- */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    sans-serif;
+  touch-action: manipulation;
+  background: var(--bg);      /* flat base, no gradient by default */
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+body[data-theme="dark"] {
+  background: radial-gradient(circle at top, #111827 0, var(--bg) 40%);
+}
+
+body[data-theme="light"] {
+  background: #f5f5f8; /* flat, basic background */
+}
+body[data-theme="light"] .btn {
+  background: #ffffff;
+  border-color: #e5e7eb;
+}
+body[data-theme="light"] .trackpad {
+  background: #f3f4f6;
+  box-shadow: 0 6px 12px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  padding: 10px;
+}
+
+/* ----------------- HEADER ----------------- */
+
+.bw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.icon-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  padding: 6px 10px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background 0.12s ease;
+}
+
+.icon-btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ----------------- LAYOUT ----------------- */
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.section {
+  margin-top: 15px;
+  padding: 14px 12px 16px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-soft);
+}
+
+.section h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+/* ----------------- TRACKPAD ----------------- */
+
+.trackpad-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.trackpad {
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  border-radius: 18px;
+  background: radial-gradient(circle at top, #262b40 0, var(--trackpad-bg) 55%);
+  border: 1px solid var(--trackpad-border);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  touch-action: none;
+  position: relative;
+  overflow: hidden;
+}
+
+#touchpadText {
+  text-align: center;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ----------------- BUTTONS ----------------- */
+
+.btn {
+  padding: 9px 12px;
+  margin: 4px;
+  font-size: 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(135deg, var(--accent-soft), var(--bg-elevated));
+  color: var(--text-main);
+  cursor: pointer;
+  min-width: 110px;
+  position: relative;
+  overflow: hidden;
+}
+
+.click-row {
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ----------------- KEYBOARD ----------------- */
+
+.keyboard {
+  margin-top: 10px;
+  user-select: none;
+}
+.key-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+
+.key-row::-webkit-scrollbar {
+  display: none;          /* hide scrollbar (Safari/Chrome) */
+}
+
+
+.key {
+  padding: 9px 10px;
+  margin: 2px;
+  min-width: 34px;
+  text-align: center;
+  border-radius: 7px;
+  border: 1px solid var(--key-border);
+  background: var(--key-bg);
+  font-size: 16px;
+  color: var(--text-main);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.key.wide {
+  min-width: 60px;
+}
+
+.key.space {
+  min-width: 160px;
+}
+
+.key:active {
+  background: var(--key-bg-active);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.7);
+  transform: translateY(1px);
+}
+
+
+/* ----------------- RIPPLE EFFECT ----------------- */
+
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  opacity: 0.6;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0, var(--accent) 50%);
+  animation: ripple 0.45s ease-out;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ----------------- TOAST ----------------- */
+
+.toast-container {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast {
+  min-width: 220px;
+  max-width: 320px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--toast-bg);
+  border: 1px solid var(--toast-border);
+  color: #e5edff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+  animation: toast-slide-in 0.18s ease-out;
+}
+
+.toast-icon {
+  font-size: 15px;
+}
+
+.toast-close {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 14px;
+}
+
+@keyframes toast-slide-in {
+  from {
+    transform: translate(-50%, 10px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+
+@media (max-width: 420px) {
+  .keyboard {
+    transform: scale(0.9);
+    transform-origin: top center;
+  }
+
+  .trackpad {
+    height: 200px;
+  }
+}
+
